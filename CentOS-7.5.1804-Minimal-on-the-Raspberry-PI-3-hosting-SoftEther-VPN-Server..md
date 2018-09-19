@@ -227,7 +227,7 @@ Update the system and reboot.
 [root@raspberrypi ~]# yum update -y && reboot</pre>
 
 ## Add username
-Add your user name to the server and set password. This will end up helping to secure your server.
+Add a user name to the server and a set password. This will end up helping secure your server later.
 <pre>
 [root@raspberrypi ~]# useradd |your_username| </pre>
 <pre>
