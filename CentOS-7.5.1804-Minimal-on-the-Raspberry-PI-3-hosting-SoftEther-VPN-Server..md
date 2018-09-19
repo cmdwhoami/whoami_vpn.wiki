@@ -1,8 +1,5 @@
 # Using CentOS 7.5.1804 Minimal on the Raspberry PI 3 to host SoftEther VPN server and tunnel dual stack IPv4/IPv6.
 
-whoami edited this page on Sep.18
-Using CentOS 7.5.1804 Minimal on the Raspberry PI 3
-
 Published: September 18, 2018
 
 ## Interduction
