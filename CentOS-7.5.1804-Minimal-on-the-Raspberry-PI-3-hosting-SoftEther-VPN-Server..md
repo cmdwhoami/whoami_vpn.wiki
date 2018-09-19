@@ -84,8 +84,8 @@ Immediately after installation, execute `systemctl` and note the two failing ser
 
 **network.service**
 
-Executing `systemctl start network` resulted with an error like "Failed to start LSB: Bring up/down networking."
-None of the documented solutions I found were able to solve the issue.
+Executing `systemctl start network` resulted with an error: "Failed to start LSB: Bring up/down networking."
+None of the documented solutions I found were able to solve the issue. The error will have no effect this build.
 
 **kdump.service**
 
