@@ -519,8 +519,8 @@ PermitRootLogin no
 #StrictModes yes
 #MaxAuthTries 6
 #MaxSessions 10</pre>
-Then restart sshd with `service sshd restart`
-From here on you have to login to ssh with the username you created.
+Then restart sshd with `service sshd restart`.
+From here on out you have to login to ssh with the username and password you created.
 
 
 
