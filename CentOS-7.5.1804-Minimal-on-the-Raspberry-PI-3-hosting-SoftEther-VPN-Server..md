@@ -108,7 +108,7 @@ Since I have no intention of using wireless, disable the wpa_suplicant service u
 Reference: http://raspberrypi.stackexchange.com/questions/43720/disable-wifi-wlan0-on-pi-3#43721
 
 ## firewalld
-I am not a fan of firewalld on CentOS Minimal installations, I'd rather work with a iptables bash script.
+I am not a fan of firewalld on CentOS Minimal installations, I prefer to work directly with a iptables in a bash script as you'll see later.
 
 Stop and disable firewalld.
 <pre>
