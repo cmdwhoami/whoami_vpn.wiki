@@ -274,6 +274,7 @@ Requirements
 * readline library
 * ncurses library
 * pthread library
+
 To meet the requirements above, execute the command below to the install the packages and their dependencies.
 <pre>
 [root@raspberrypi ~]# yum install gcc zlib-devel openssl-devel readline-devel ncurses-devel wget which make -y </pre>
