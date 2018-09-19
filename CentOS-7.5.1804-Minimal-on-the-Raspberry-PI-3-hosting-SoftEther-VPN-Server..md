@@ -6,7 +6,7 @@ Published: September 18, 2018
 The purpose of this Wiki is to describe how to install CentOS 7 Minimal on the Raspberry PI 3 and set up SoftEther VPN Server to tunnel dual stack IPv4/IPv6. SoftEther VPN is an open source VPN solution that can be used for a secure client remote access VPN. It supports most portable devices and operating systems as well as emulating several other VPN servers such as OpenVPN, MS-SSTP and Cisco L2TP/IPsec.
 
 ## Purpose
-This VPN server will is set up behind NAT on my LAN. Instead of allowing a 3rd party RDP like TeamViewer access to my network and data, I will be using the VPN connection to securely join my LAN in order to use TightVNC or Windows Remote Desktop which will only be supplied with access to LAN. The VPN will also be use to obfuscate cellular data 24h/365d. 
+This VPN server will is set up behind NAT on my LAN. Instead of allowing a 3rd party RDP like TeamViewer access to my network and data, I will be using the VPN connection to securely join my LAN in order to use TightVNC or Windows Remote Desktop which will only be allowed access to LAN. The VPN will also be use to encrypt all data in 256AES-SHA256 going through my cellular connection 24h/365d. 
 
 ## Raspberry PI 3
 At the cost of $35 and an additional $20 to $30 in accessories the Pi3 is a steal for a server providing reasonably light-weight services or workloads.
