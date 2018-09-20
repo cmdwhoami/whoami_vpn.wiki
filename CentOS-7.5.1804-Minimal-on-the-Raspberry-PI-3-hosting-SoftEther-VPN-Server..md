@@ -82,7 +82,11 @@ Immediately after installation, execute `systemctl` and note the two failing ser
 **network.service**
 
 Executing `systemctl start network` resulted with an error: "Failed to start LSB: Bring up/down networking."
-None of the documented solutions I found were able to solve the issue. The error ended up having no effect on this build.
+Executing `journalctl -xe` shows the error message "NetworkManager[282]: <info>  [1537447930.0009] audit: op="connection-activate" uuid="85810e29-e837-1d48-f5e7-9cd60d5a0ee4" name="System link" result="fail" reason="No suitable device found for this connection.
+
+Executing `journalctl -u NetworkManager` produced a result "ifcfg-rh: new connection /etc/sysconfig/network-scripts/ifcfg-link (85810e29-e837-1d48-f5e7-9cd60d5a0ee4,"System link")"
+
+The solution is to delete the "System link" ifcfg file by `rm /etc/sysconfig/network-scripts/ifcfg-link` and starting network.service by `service network start`.
 
 **kdump.service**
 
