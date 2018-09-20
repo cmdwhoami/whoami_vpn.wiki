@@ -106,9 +106,9 @@ blacklist brcmutil
 
 #bt
 blacklist btbcm
-blacklist hci_uart
-Since I have no intention of using wireless, disable the wpa_suplicant service using systemctl disable wpa_supplicant.service.
-</pre>
+blacklist hci_uart</pre>
+Since I have no intention of using wireless, disable the wpa_suplicant service using `systemctl disable wpa_supplicant.service`.
+
 Reference: http://raspberrypi.stackexchange.com/questions/43720/disable-wifi-wlan0-on-pi-3#43721
 
 ## firewalld
