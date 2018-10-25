@@ -545,7 +545,7 @@ iptables -A OUTPUT -o lo -j ACCEPT
 iptables -A INPUT -s 192.168.0.1/24 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow incoming SSH
-iptables -A INPUT -p tcp -s <your_ipv4_goes_here> --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A INPUT -p tcp -s your_ipv4_goes_here --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 iptables -A INPUT -p tcp -s 192.168.0.1/24 --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow incoming HTTPS for Nextcloud (default)
@@ -646,7 +646,7 @@ ip6tables -A INPUT -p ipv6-icmp --icmpv6-type 128 -j ICMPFLOOD
 ip6tables -A INPUT -s fe80::/10 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow incoming SSH
-ip6tables -A INPUT -p tcp -s <your_ipv6_subnet_goes_here>::/56 -m tcp --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
+ip6tables -A INPUT -p tcp -s your_ipv6_subnet_goes_here::/56 -m tcp --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 ip6tables -A INPUT -p tcp --dport 22 --syn -m conntrack --ctstate NEW -j SSHBRUTE
 
 # Allow incoming HTTPS for Nextcloud (default)
