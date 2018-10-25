@@ -515,13 +515,18 @@ Created symlink from /etc/systemd/system/basic.target.wants/iptables.service to 
 ## Firewall using iptables
 Now that firewalld was ripped out and the iptables-services package was installed. I'm going to use a bash script with iptables rules.
 
-Make sure to add your ip addresses to the iptables config below so you don't get locked out of the server through SSH.
+**Make sure to add your ip addresses to the iptables config below so you don't get locked out of the server through SSH.**
 
 Create file using vi.
 
 `vi nextcloud.fw`
 <pre>#!/bin/bash
 #
+##########
+#
+your_ipv4=55.55.55.55                     #change you ipv4 for ssh
+your_ipv6_subnet=2001:5555:5555:5555      #change you ipv6 subnet for ssh
+# 
 #######################################################################
 #      iptables rules
 #######################################################################
@@ -545,7 +550,7 @@ iptables -A OUTPUT -o lo -j ACCEPT
 iptables -A INPUT -s 192.168.0.1/24 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow incoming SSH
-iptables -A INPUT -p tcp -s your_ipv4_goes_here --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A INPUT -p tcp -s $your_ipv4 --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 iptables -A INPUT -p tcp -s 192.168.0.1/24 --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow incoming HTTPS for Nextcloud (default)
@@ -646,7 +651,7 @@ ip6tables -A INPUT -p ipv6-icmp --icmpv6-type 128 -j ICMPFLOOD
 ip6tables -A INPUT -s fe80::/10 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow incoming SSH
-ip6tables -A INPUT -p tcp -s your_ipv6_subnet_goes_here::/56 -m tcp --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
+ip6tables -A INPUT -p tcp -s $your_ipv6_subnet::/56 -m tcp --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 ip6tables -A INPUT -p tcp --dport 22 --syn -m conntrack --ctstate NEW -j SSHBRUTE
 
 # Allow incoming HTTPS for Nextcloud (default)
