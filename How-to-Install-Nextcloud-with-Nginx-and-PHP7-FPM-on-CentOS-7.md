@@ -757,9 +757,6 @@ $CONFIG = array (
   'dbpassword' => 'nextclouduser@',
   'installed' => true,
 );
-~
-~
-"/usr/share/nginx/html/nextcloud/config/config.php" 21L, 618C
 </pre>
 
 
