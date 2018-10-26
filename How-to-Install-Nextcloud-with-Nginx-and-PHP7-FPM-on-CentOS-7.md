@@ -731,34 +731,9 @@ The Nextcloud Admin Dashboard (File Manager) should appear.
 Nextcloud has been installed with Nginx, PHP7-FPM, and MariaDB on a CentOS 7 Server.
 
 ## To change the domain after setup
-If you want to change the domain name (I.e. 192.168.0.38) after set up you need to change it in two locations in nginx.
+If you want to change the domain name (I.e. 192.168.0.38) after set up you need to change it in two locations.
 
 `vi /usr/share/nginx/html/nextcloud/config/config.php`
-
-<pre>[root@localhost ~]# vi /usr/share/nginx/html/nextcloud/config/config.php
-<?php
-$CONFIG = array (
-  'instanceid' => 'ocmbprcx3e5u',
-  'passwordsalt' => '2ytM5T+pyhpKUGAG7mm6SA0V5MRNxe',
-  'secret' => 'vTEJHXCQNPE6FXyAn67jDaBOJ263lnzNDnKgsAYC1eLuUSUB',
-  'trusted_domains' =>
-  array (
-    0 => '192.168.0.38',
-  ),
-  'datadirectory' => '/usr/share/nginx/html/nextcloud/data',
-  'dbtype' => 'mysql',
-  'version' => '14.0.3.0',
-  'overwrite.cli.url' => 'https://192.168.0.38',
-  'dbname' => 'nextcloud_db',
-  'dbhost' => 'localhost',
-  'dbport' => '',
-  'dbtableprefix' => 'oc_',
-  'dbuser' => 'nextclouduser',
-  'dbpassword' => 'nextclouduser@',
-  'installed' => true,
-);
-</pre>
-
 
 And again in the nextcloud.conf we set up earlier.
 
