@@ -211,7 +211,7 @@ Change the owner of the 'nextcloud' directory to the 'nginx' user and group.
 
 `vi nextcloud.conf`
 
-Change the server_name variable to either your registered domain name, external IP address, or if your going to access the server remotely through a secure VPN tunnel, the local IP of the host. Then paste the Nextcloud virtual host configuration below.
+Change the server_name variable to either your registered domain name, external IP address, or if your going to access the server remotely through a secure VPN tunnel like I am, the local IP of the host. Using a path (I.e. /nextcloud) with the IP address like I did below is optional. Then paste the Nextcloud virtual host configuration below.
 <pre>upstream php-handler {
     server 127.0.0.1:9000;
     #server unix:/var/run/php5-fpm.sock;
