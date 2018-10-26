@@ -120,6 +120,8 @@ Reload privilege tables now? [Y/n] Y</pre>
 
 The MariaDB root password has been set, now we can login to the mysql shell to create a new database and a new user for Nextcloud. I will be creating a new database named 'nextcloud_db' and a user '_nextclouduser_' with password '_nextclouduser@_'. These entries will be use to finish the install using the Nextcloud Instillation Wizard at the end of this process.
 
+`mysql -u root -p`
+
 _**Choose your own username and a secure password for your installation, you can rename the database too if you want, and make the corresponding changes below!**_
 
 Type in the mysql query below to create a new database and a new user.
