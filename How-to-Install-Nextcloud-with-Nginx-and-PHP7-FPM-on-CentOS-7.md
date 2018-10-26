@@ -509,8 +509,13 @@ Installed:
   iptables-services.armv7hl 0:1.4.21-16.el7
 
 Complete!</pre>
-Enable iptables
+Start and enable iptables
+
+`systemctl start iptables`
+
+`systemctl enable iptables`
 <pre>
+[root@localhost ~]# systemctl start iptables
 [root@localhost ~]# systemctl enable iptables
 
 Created symlink from /etc/systemd/system/basic.target.wants/iptables.service to /usr/lib/systemd/system/iptables.service.</pre>
