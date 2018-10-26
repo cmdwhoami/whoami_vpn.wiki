@@ -357,7 +357,11 @@ nginx: configuration file /etc/nginx/nginx.conf test is successful
 # Configure SELinux Nextcloud
 In this tutorial, we will leave SELinux on in enforcing mode, so we need a new package SELinux management tools to configure SELinux for Nextcloud.
 
-Use the yum command to help you to install the necessary packages for getting semanage command.
+Install the SELinux management tools with this command.
+
+`yum -y install policycoreutils-python`
+
+If the package is unavailable use the yum command to help you to find the necessary packages for getting semanage command.
 
  `yum whatprovides semanage`
 
@@ -385,9 +389,6 @@ Filename    : /usr/sbin/semanage
 
 [root@localhost ~]#
 </pre>
-Install the SELinux management tools with this command.
-
-`yum -y install policycoreutils-python`
 
 Then execute the commands below as root user to allow Nextcloud to run under SELinux. Remember to change the Nextcloud directory in case you use a different directory.
 
@@ -445,7 +446,7 @@ Installed size: 2.3 M
 ## iptables
 Install iptables-services.
 
-`yum install iptables-services`
+`yum install iptables-services -y`
 
 <pre>
 [root@centos-rpi3 ~]# yum install iptables-services
