@@ -192,7 +192,7 @@ Go to the /tmp directory and download latest stable Nextcloud version from the [
 
 Extract the nextcloud zip file and move it's content to the '/usr/share/nginx/html/' directory.
 
-`unzip nextcloud-10.0.2.zip`
+`unzip nextcloud*`
 
 `mv nextcloud/ /usr/share/nginx/html/`
 
