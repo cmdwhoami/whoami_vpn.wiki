@@ -211,7 +211,7 @@ Change the owner of the 'nextcloud' directory to the 'nginx' user and group.
 
 `vi nextcloud.conf`
 
-Change the server_name variable to either your registered domain name, external IP address, or if your going to access the server remotely through a secure VPN tunnel like I am, the local IP of the host. Using a path (I.e. /nextcloud) with the IP address like I did below is optional. Then paste the Nextcloud virtual host configuration below.
+Change the server_name variable to either your registered domain name, external IP address, or if your going to access the server remotely through a secure VPN tunnel like I am, the local IP of the host. Then paste the Nextcloud virtual host configuration below.
 <pre>upstream php-handler {
     server 127.0.0.1:9000;
     #server unix:/var/run/php5-fpm.sock;
@@ -219,14 +219,14 @@ Change the server_name variable to either your registered domain name, external 
  
 server {
     listen 80;
-    server_name 192.168.0.38/nextcloud;
+    server_name 192.168.0.38;
     # enforce https
     return 301 https://$server_name$request_uri;
 }
  
 server {
     listen 443 ssl;
-    server_name 192.168.0.38/nextcloud;
+    server_name 192.168.0.38;
  
     ssl_certificate /etc/nginx/cert/nextcloud.crt;
     ssl_certificate_key /etc/nginx/cert/nextcloud.key;
@@ -721,7 +721,7 @@ The Nextcloud Admin Dashboard (File Manager) should appear.
 Nextcloud has been installed with Nginx, PHP7-FPM, and MariaDB on a CentOS 7 Server.
 
 ## To change the domain after setup
-If you want to change the domain name after set up you need to change it in two locations in nginx.
+If you want to change the domain name (I.e. 192.168.0.38) after set up you need to change it in two locations in nginx.
 
 `vi /usr/share/nginx/html/nextcloud/config/config.php`
 
@@ -733,12 +733,12 @@ $CONFIG = array (
   'secret' => 'vTEJHXCQNPE6FXyAn67jDaBOJ263lnzNDnKgsAYC1eLuUSUB',
   'trusted_domains' =>
   array (
-    0 => '192.168.0.38/nextcloud',
+    0 => '192.168.0.38',
   ),
   'datadirectory' => '/usr/share/nginx/html/nextcloud/data',
   'dbtype' => 'mysql',
   'version' => '14.0.3.0',
-  'overwrite.cli.url' => 'https://192.168.0.38/nextcloud',
+  'overwrite.cli.url' => 'https://192.168.0.38',
   'dbname' => 'nextcloud_db',
   'dbhost' => 'localhost',
   'dbport' => '',
