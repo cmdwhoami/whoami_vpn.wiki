@@ -46,7 +46,7 @@ Here we will configure php-fpm to run with Nginx. Php7-fpm will run under user n
 
 Edit the default php7-fpm configuration file with vi:
 
-`vim /etc/php-fpm.d/www.conf`
+`vi /etc/php-fpm.d/www.conf`
 
 In line 8 and 10, change user and group to 'nginx'.
 
