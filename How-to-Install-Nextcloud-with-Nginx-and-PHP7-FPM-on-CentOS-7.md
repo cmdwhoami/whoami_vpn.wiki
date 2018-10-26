@@ -713,9 +713,11 @@ Execute by:
 All the server configuration is done.
 
 # Nextcloud Installation Wizard
-Open your web browser and type in your Nextcloud domain name, mine is: cloud.nextcloud.co, or your external IP address if you didn't have a domain. You will be redirected to the secure https connection.
+Open a web browser and type in your Nextcloud domain name, you will be redirected to the secure https connection. I used a local IP so mine is: 192.168.0.38. Local IP or external IP will be be directed to a unsecured connection.
 
-Type in your desired admin user name and password, and configure the database for MySQL/MarianDB then type in your database credentials.
+`https://192.168.0.38`
+
+Type in your desired admin user name and password, configure the database for MySQL/MarianDB then type in your database credentials.
 
 In my example your credentials would be:
 <pre> 
