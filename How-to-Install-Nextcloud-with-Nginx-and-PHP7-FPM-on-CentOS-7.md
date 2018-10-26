@@ -211,7 +211,7 @@ Change the owner of the 'nextcloud' directory to the 'nginx' user and group.
 
 `vi nextcloud.conf`
 
-Change the server_name variable to your domain name or external IP address and paste the Nextcloud virtual host configuration below.
+Change the server_name variable to either your registered domain name, external IP address, or if your going to access the server remotely through a secure VPN tunnel, the local IP of the host. Then paste the Nextcloud virtual host configuration below.
 <pre>upstream php-handler {
     server 127.0.0.1:9000;
     #server unix:/var/run/php5-fpm.sock;
@@ -219,14 +219,14 @@ Change the server_name variable to your domain name or external IP address and p
  
 server {
     listen 80;
-    server_name cloud.nextcloud.co;
+    server_name 192.168.0.38/nextcloud;
     # enforce https
     return 301 https://$server_name$request_uri;
 }
  
 server {
     listen 443 ssl;
-    server_name cloud.nextcloud.co;
+    server_name 192.168.0.38/nextcloud;
  
     ssl_certificate /etc/nginx/cert/nextcloud.crt;
     ssl_certificate_key /etc/nginx/cert/nextcloud.key;
@@ -720,6 +720,42 @@ The Nextcloud Admin Dashboard (File Manager) should appear.
 
 Nextcloud has been installed with Nginx, PHP7-FPM, and MariaDB on a CentOS 7 Server.
 
+## To change the domain after setup
+If you want to change the domain name after set up you need to change it in two locations in nginx.
+
+`vi /usr/share/nginx/html/nextcloud/config/config.php`
+
+<pre>[root@localhost ~]# vi /usr/share/nginx/html/nextcloud/config/config.php
+<?php
+$CONFIG = array (
+  'instanceid' => 'ocmbprcx3e5u',
+  'passwordsalt' => '2ytM5T+pyhpKUGAG7mm6SA0V5MRNxe',
+  'secret' => 'vTEJHXCQNPE6FXyAn67jDaBOJ263lnzNDnKgsAYC1eLuUSUB',
+  'trusted_domains' =>
+  array (
+    0 => '192.168.0.38/nextcloud',
+  ),
+  'datadirectory' => '/usr/share/nginx/html/nextcloud/data',
+  'dbtype' => 'mysql',
+  'version' => '14.0.3.0',
+  'overwrite.cli.url' => 'https://192.168.0.38/nextcloud',
+  'dbname' => 'nextcloud_db',
+  'dbhost' => 'localhost',
+  'dbport' => '',
+  'dbtableprefix' => 'oc_',
+  'dbuser' => 'nextclouduser',
+  'dbpassword' => 'nextclouduser@',
+  'installed' => true,
+);
+~
+~
+"/usr/share/nginx/html/nextcloud/config/config.php" 21L, 618C
+</pre>
+
+
+And again in the nextcloud.conf we set up earlier.
+
+`vi /etc/nginx/conf.d/nextcloud.conf`
 
 
 
