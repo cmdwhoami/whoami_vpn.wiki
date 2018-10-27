@@ -239,7 +239,7 @@ server {
     add_header Strict-Transport-Security "max-age=15768000;
     includeSubDomains; preload;";
     add_header X-Content-Type-Options nosniff;
-    add_header X-Frame-Options "SAMEORIGIN";
+    # add_header X-Frame-Options "SAMEORIGIN";
     add_header X-XSS-Protection "1; mode=block";
     add_header X-Robots-Tag none;
     add_header X-Download-Options noopen;
@@ -323,7 +323,7 @@ server {
         add_header Strict-Transport-Security "max-age=15768000;
         includeSubDomains; preload;";
         add_header X-Content-Type-Options nosniff;
-        add_header X-Frame-Options "SAMEORIGIN";
+        # add_header X-Frame-Options "SAMEORIGIN";
         add_header X-XSS-Protection "1; mode=block";
         add_header X-Robots-Tag none;
         add_header X-Download-Options noopen;
@@ -338,6 +338,10 @@ server {
         access_log off;
     }
 }</pre>
+
+**Note2self**: I had to comment out 'add_header X-Frame-Options "SAMEORIGIN";'.
+
+Admin page was giving X-Frame-Options error: "The "X-Frame-Options" HTTP header is not set to "SAMEORIGIN". This is a potential security or privacy risk, as it is recommended to adjust this setting accordingly."
 
 Save the file and exit vi.
 
