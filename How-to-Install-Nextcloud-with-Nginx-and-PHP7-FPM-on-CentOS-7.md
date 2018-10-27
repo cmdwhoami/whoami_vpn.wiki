@@ -339,9 +339,11 @@ server {
     }
 }</pre>
 
-**Note2self**: I had to comment out 'add_header X-Frame-Options "SAMEORIGIN";'.
+> **note2self**: I had to comment out 'add_header X-Frame-Options "SAMEORIGIN";'.
 
-Admin page was giving X-Frame-Options error: "The "X-Frame-Options" HTTP header is not set to "SAMEORIGIN". This is a potential security or privacy risk, as it is recommended to adjust this setting accordingly."
+> Admin page was giving X-Frame-Options error: "The "X-Frame-Options" HTTP header is not set to "SAMEORIGIN". This is a potential security or privacy risk, as it is recommended to adjust this setting accordingly."
+
+> see- [#8207](https://github.com/nextcloud/server/issues/8207)
 
 Save the file and exit vi.
 
