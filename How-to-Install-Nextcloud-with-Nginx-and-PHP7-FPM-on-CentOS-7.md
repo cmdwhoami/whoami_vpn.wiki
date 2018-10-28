@@ -819,7 +819,8 @@ Change OPcache settings by:
 `vi /etc/php.d/10-opcache.ini`
 
 If you get error <pre>No memory cache has been configured. To enhance performance, please configure a memcache, 
-if available</pre>
+if available</pre> 
+This error can be ignored. It's only viable if hosting Nextcloud with a vast amount of people connecting.
 
 `pecl install apcu`
 
