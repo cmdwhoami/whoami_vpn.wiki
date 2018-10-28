@@ -816,6 +816,18 @@ Change OPcache settings by:
 
 `vi /etc/php.d/10-opcache.ini`
 
+If you get error <pre>No memory cache has been configured. To enhance performance, please configure a memcache, if available</pre>
+
+`pecl install apcu`
+
+After APCu’s installed, enable the extension by creating a configuration file for it.
+
+`vi /etc/opt/remi/php71/php.d/20-apcu.ini`
+
+<pre>; APCu php extension
+extension=apcu.so
+EOF</pre>
+
 
 
 
