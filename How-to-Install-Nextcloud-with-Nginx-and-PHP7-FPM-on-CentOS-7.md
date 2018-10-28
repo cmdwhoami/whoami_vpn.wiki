@@ -23,13 +23,25 @@ Now install Nginx from the EPEL repository:
 
 Then we have to add another repository for php7-fpm. There are several repositories available on the net that provide PHP 7 packages, I will use webtatic here.
 
-Add the PHP7-FPM webtatic repository:
+Add the PHP7.2-FPM webtatic repository:
 
-`rpm -Uvh https://mirror.webtatic.com/yum/el7/webtatic-release.rpm`
+`yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
+
+Next, you need to install yum-utils, a collection of useful programs for managing yum repositories and packages. It has tools that basically extend yum’s default features.
+
+It can be used for managing (enabling or disabling) yum repositories as well as packages without any manual configuration and so much more.
+
+`yum install yum-utils`
+
+One of the programs provided by yum-utils is yum-config-manager, which you can use to enable Remi repository as the default repository for installing different PHP versions as shown.
+
+Install PHP 7.2 on CentOS 7, just enable it as shown.
+
+`yum-config-manager --enable remi-php72`
 
 Next, install PHP7-FPM and some additional packages for the Nextcloud installation.
 
-`yum -y install php70w-fpm php70w-cli php70w-gd php70w-mcrypt php70w-mysql php70w-pear php70w-xml php70w-mbstring php70w-pdo php70w-json php70w-pecl-apcu php70w-pecl-apcu-devel`
+`yum -y install php-fpm php-cli php-gd php-mcrypt php-mysql php-pear php-xml php-mbstring php-pdo php-json php-pecl-apcu php-pecl-apcu-devel php-pecl-zip php-intl`
 
 Now, check the PHP version from server terminal to verify that PHP installed correctly.
 
