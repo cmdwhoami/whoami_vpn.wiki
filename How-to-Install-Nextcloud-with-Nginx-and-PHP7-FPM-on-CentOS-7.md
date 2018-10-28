@@ -21,6 +21,8 @@ The default PHP version on CentOS 7 is PHP 5.4 and Nextcloud 14 requires PHP 7 o
 
 Install Remi and EPEL repository packages:
 
+`yum install -y epel-release`
+
 `rpm -Uvh http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
 
 Now install Nginx from the EPEL repository:
