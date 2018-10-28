@@ -437,11 +437,11 @@ Next, I will stop, disable and remove the firewalld service. You can chose to us
 
 Firewalld settings
 
-`firewall-cmd --zone=public --add-port=http/tcp --permanent
+`firewall-cmd --zone=public --add-port=http/tcp --permanent`
 
-firewall-cmd --zone=public --add-port=https/tcp --permanent
+`firewall-cmd --zone=public --add-port=https/tcp --permanent`
 
-firewall-cmd --reload`
+`firewall-cmd --reload`
 
 To remove firewalld and use iptables.
 
