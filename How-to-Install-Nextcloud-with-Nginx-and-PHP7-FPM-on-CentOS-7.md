@@ -238,6 +238,7 @@ server {
     # topic first.
     add_header Strict-Transport-Security "max-age=15768000;
     includeSubDomains; preload;";
+    add_header Referrer-Policy no-referrer;
     add_header X-Content-Type-Options nosniff;
     # add_header X-Frame-Options "SAMEORIGIN";
     add_header X-XSS-Protection "1; mode=block";
@@ -322,6 +323,7 @@ server {
         # this topic first.
         add_header Strict-Transport-Security "max-age=15768000;
         includeSubDomains; preload;";
+        add_header Referrer-Policy no-referrer
         add_header X-Content-Type-Options nosniff;
         # add_header X-Frame-Options "SAMEORIGIN";
         add_header X-XSS-Protection "1; mode=block";
