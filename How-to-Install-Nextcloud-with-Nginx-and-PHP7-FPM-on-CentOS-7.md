@@ -435,6 +435,14 @@ Then execute the commands below as root user to allow Nextcloud to run under SEL
 ## Firewalld
 Next, I will stop, disable and remove the firewalld service. You can chose to use firewalld if you want. I like using a bash script with iptables rules.
 
+Firewalld settings
+
+`firewall-cmd --zone=public --add-port=http/tcp --permanent
+firewall-cmd --zone=public --add-port=https/tcp --permanent
+firewall-cmd --reload`
+
+To remove firewalld and use iptables.
+
 `systemctl stop firewalld`
 
 `systemctl disable firewalld`
