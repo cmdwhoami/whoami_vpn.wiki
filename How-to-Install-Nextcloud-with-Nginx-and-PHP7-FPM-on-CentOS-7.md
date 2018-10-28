@@ -55,9 +55,9 @@ Zend Engine v3.2.0, Copyright (c) 1998-2018 Zend Technologies
 </pre>
 
 # Configure PHP7-FPM
-Here we will configure php-fpm to run with Nginx. Php7-fpm will run under user nginx and listen on port 9000.
+Here we will configure php-fpm to run with Nginx. Php-fpm will run under user nginx and listen on port 9000.
 
-Edit the default php7-fpm configuration file with vi:
+Edit the default php-fpm configuration file with vi:
 
 `vi /etc/php-fpm.d/www.conf`
 
