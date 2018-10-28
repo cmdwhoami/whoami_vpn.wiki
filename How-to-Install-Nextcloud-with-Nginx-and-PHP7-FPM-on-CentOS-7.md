@@ -580,11 +580,13 @@ iptables -A INPUT -s 192.168.0.1/24 -m state --state NEW,ESTABLISHED -j ACCEPT
 iptables -A INPUT -p tcp -s $your_ipv4 --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 iptables -A INPUT -p tcp -s 192.168.0.1/24 --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 
-# Allow incoming HTTPS for Nextcloud (default)
+# Allow HTTPS for Nextcloud (default)
 iptables -A INPUT -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A OUTPUT -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
 
-# Allow incoming HTTP for Nextcloud (default)
+# Allow HTTP for Nextcloud (default)
 iptables -A INPUT -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A OUTPUT -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow established sessions to receive traffic
 iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
@@ -681,11 +683,13 @@ ip6tables -A INPUT -s fe80::/10 -m state --state NEW,ESTABLISHED -j ACCEPT
 ip6tables -A INPUT -p tcp -s $your_ipv6_subnet::/56 -m tcp --dport 22 -m state --state NEW,ESTABLISHED -j ACCEPT
 ip6tables -A INPUT -p tcp --dport 22 --syn -m conntrack --ctstate NEW -j SSHBRUTE
 
-# Allow incoming HTTPS for Nextcloud (default)
+# Allow HTTPS for Nextcloud (default)
 ip6tables -A INPUT -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
+ip6tables -A OUTPUT -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
 
-# Allow incoming HTTP for Nextcloud (default)
+# Allow HTTP for Nextcloud (default)
 ip6tables -A INPUT -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
+ip6tables -A OUTPUT -p tcp --dport 80 -m state --state NEW,ESTABLISHED -j ACCEPT
 
 # Allow established sessions to receive traffic
 ip6tables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
