@@ -51,14 +51,14 @@ Direct the system to use PHP 7.1 and issue installation command:
 
 Now, check the PHP version from server terminal to verify that PHP installed correctly.
 
-`php -v`
+`php71 -v`
 
-<pre>[root@nextcloud ~]# php -v
-PHP 7.2.11 (cli) (built: Oct 10 2018 10:00:29) ( NTS )
+<pre>[root@localhost ~]# php71 -v
+PHP 7.1.23 (cli) (built: Oct 10 2018 11:19:36) ( NTS )
 Copyright (c) 1997-2018 The PHP Group
-Zend Engine v3.2.0, Copyright (c) 1998-2018 Zend Technologies
-[root@nextcloud ~]#
-</pre>
+Zend Engine v3.1.0, Copyright (c) 1998-2018 Zend Technologies
+    with Zend OPcache v7.1.23, Copyright (c) 1999-2018, by Zend Technologies
+[root@localhost ~]#</pre>
 
 # Configure PHP7-FPM
 Here we will configure php-fpm to run with Nginx. Php-fpm will run under user nginx and listen on port 9000.
