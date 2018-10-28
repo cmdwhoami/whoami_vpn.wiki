@@ -47,11 +47,12 @@ Now, check the PHP version from server terminal to verify that PHP installed cor
 
 `php -v`
 
-<pre>[root@localhost ~]# php -v
-PHP 7.0.32 (cli) (built: Sep 15 2018 07:54:46) ( NTS )
-Copyright (c) 1997-2017 The PHP Group
-Zend Engine v3.0.0, Copyright (c) 1998-2017 Zend Technologies
-[root@localhost ~]#</pre>
+<pre>[root@nextcloud ~]# php -v
+PHP 7.2.11 (cli) (built: Oct 10 2018 10:00:29) ( NTS )
+Copyright (c) 1997-2018 The PHP Group
+Zend Engine v3.2.0, Copyright (c) 1998-2018 Zend Technologies
+[root@nextcloud ~]#
+</pre>
 
 # Configure PHP7-FPM
 Here we will configure php-fpm to run with Nginx. Php7-fpm will run under user nginx and listen on port 9000.
