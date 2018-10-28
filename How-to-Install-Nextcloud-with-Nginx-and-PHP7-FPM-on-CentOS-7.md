@@ -802,7 +802,8 @@ And again in the nextcloud.conf we set up earlier.
 
 `vi /etc/nginx/conf.d/nextcloud.conf`
 
-If you get error <pre>The PHP OPcache is not properly configured. For better performance it is recommended to use the following settings in the php.ini:
+If you get error <pre>The PHP OPcache is not properly configured. 
+For better performance it is recommended to use the following settings in the php.ini:
 opcache.enable=1
 opcache.enable_cli=1
 opcache.interned_strings_buffer=8
