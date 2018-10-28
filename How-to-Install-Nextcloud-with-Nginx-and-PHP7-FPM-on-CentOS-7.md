@@ -15,6 +15,8 @@ Nextcloud is a free (Open Source) Dropbox-like software, a fork of the ownCloud 
 # Install Nginx and PHP7-FPM on CentOS 7
 Before we start with the Nginx and php7-fpm installation, we have to update CentOS add the EPEL package repository. Install it with this yum command.
 
+`yum -y update && reboot`
+
 `yum -y install epel-release`
 
 Now install Nginx from the EPEL repository:
