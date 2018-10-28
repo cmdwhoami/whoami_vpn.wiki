@@ -825,8 +825,7 @@ After APCu’s installed, enable the extension by creating a configuration file 
 `vi /etc/opt/remi/php71/php.d/20-apcu.ini`
 
 <pre>; APCu php extension
-extension=apcu.so
-EOF</pre>
+extension=apcu.so</pre>
 
 
 
