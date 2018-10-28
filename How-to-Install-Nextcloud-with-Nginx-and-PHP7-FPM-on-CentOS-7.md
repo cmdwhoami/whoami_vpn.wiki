@@ -25,13 +25,13 @@ Then we have to add another repository for php7-fpm. There are several repositor
 
 Add the PHP7.2-FPM webtatic repository:
 
-`yum install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
+`yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
 
 Next, you need to install yum-utils, a collection of useful programs for managing yum repositories and packages. It has tools that basically extend yum’s default features.
 
 It can be used for managing (enabling or disabling) yum repositories as well as packages without any manual configuration and so much more.
 
-`yum install yum-utils`
+`yum -y install yum-utils`
 
 One of the programs provided by yum-utils is yum-config-manager, which you can use to enable Remi repository as the default repository for installing different PHP versions as shown.
 
