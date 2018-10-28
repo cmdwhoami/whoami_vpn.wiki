@@ -135,8 +135,6 @@ The MariaDB root password has been set, now we can login to the mysql shell to c
 
 `mysql -u root -p`
 
-_**Choose your own username and a secure password for your installation, you can rename the database too if you want, and make the corresponding changes below!**_
-
 Type in the mysql query below to create a new database and a new user.
 
 `create database nextcloud_db;`
@@ -146,6 +144,8 @@ Type in the mysql query below to create a new database and a new user.
 `grant all privileges on nextcloud_db.* to nextclouduser@localhost identified by 'nextclouduser@';`
 
 `flush privileges;`
+
+`exit`
 
 <pre>[root@localhost ~]# mysql -u root -p
 Enter password:
