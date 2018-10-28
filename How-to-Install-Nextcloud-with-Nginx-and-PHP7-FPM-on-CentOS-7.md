@@ -47,14 +47,14 @@ Next, install PHP7-FPM and some additional packages for the Nextcloud installati
 
 Direct the system to use PHP 7.1 and issue installation command:
 
-`yum install php71-php php-mbstring php-zip php71-php-opcache php71-php-mysql php71-php-pecl-imagick php71-php-intl php71-php-mcrypt php71-php-pdo php-ZendFramework-Db-Adapter-Pdo-Mysql php71-php-pecl-zip php71-php-mbstring php71-php-gd php71-php-xml -y`
+`yum install php-common php-gmp php-intl php-imap php-opcache php-fpm php-cli php-gd php-mcrypt php-mysqlnd php-pear php-xml php-mbstring php-pdo php-json php-pecl-apcu php-pecl-apcu-devel php-zip -y`
 
 Now, check the PHP version from server terminal to verify that PHP installed correctly.
 
-`php71 -v`
+`php -v`
 
-<pre>[root@localhost ~]# php71 -v
-PHP 7.1.23 (cli) (built: Oct 10 2018 11:19:36) ( NTS )
+<pre>[root@localhost ~]# php -v
+PHP 7.1.23 (cli) (built: Oct 10 2018 12:11:12) ( NTS )
 Copyright (c) 1997-2018 The PHP Group
 Zend Engine v3.1.0, Copyright (c) 1998-2018 Zend Technologies
     with Zend OPcache v7.1.23, Copyright (c) 1999-2018, by Zend Technologies
