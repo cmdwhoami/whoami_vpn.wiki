@@ -13,23 +13,21 @@ Nextcloud is a free (Open Source) Dropbox-like software, a fork of the ownCloud 
 * Root privileges on the server
 
 # Install Nginx and PHP7-FPM on CentOS 7
-Before we start with the Nginx and php7-fpm installation, we have to update CentOS
+Before we start with the Nginx and php7-fpm installation, we have to update CentOS.
 
-`yum -y update && reboot`
+`yum -y update`
 
-and install the EPEL package repository.
+The default PHP version on CentOS 7 is PHP 5.4 and Nextcloud 14 requires PHP 7 or above, in this step we will install PHP version 7.
 
-`yum -y install epel-release`
+Install Remi and EPEL repository packages:
+
+`rpm -Uvh http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
 
 Now install Nginx from the EPEL repository:
 
 `yum -y install nginx`
 
-Then we have to add another repository for php7-fpm. There are several repositories available on the net that provide PHP 7 packages, I will use webtatic here.
-
-Add the PHP7.2-FPM webtatic repository:
-
-`yum -y install http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
+The default PHP version on CentOS 7 is PHP 5.4 and Nextcloud 14 requires PHP 7 or above, in this step we will install PHP version 7.
 
 Next, you need to install yum-utils, a collection of useful programs for managing yum repositories and packages. It has tools that basically extend yum’s default features.
 
@@ -39,13 +37,13 @@ It can be used for managing (enabling or disabling) yum repositories as well as 
 
 One of the programs provided by yum-utils is yum-config-manager, which you can use to enable Remi repository as the default repository for installing different PHP versions as shown.
 
-Install PHP 7.2 on CentOS 7, just enable it as shown.
+Install PHP 7 on CentOS 7, just enable it as shown.
 
-`yum-config-manager --enable remi-php72`
+`yum-config-manager --enable remi-php70`
 
 Next, install PHP7-FPM and some additional packages for the Nextcloud installation.
 
-`yum -y install php-fpm php-cli php-gd php-mcrypt php-mysql php-pear php-xml php-mbstring php-pdo php-json php-pecl-apcu php-pecl-apcu-devel php-pecl-zip php-intl`
+`yum install php php-mysql php-pecl-zip php-xml php-mbstring php-gd php-fpm php-intl`
 
 Now, check the PHP version from server terminal to verify that PHP installed correctly.
 
