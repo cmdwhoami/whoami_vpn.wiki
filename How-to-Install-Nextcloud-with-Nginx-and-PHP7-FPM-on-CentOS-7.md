@@ -39,11 +39,13 @@ One of the programs provided by yum-utils is yum-config-manager, which you can u
 
 Install PHP 7 on CentOS 7, just enable it as shown.
 
-`yum-config-manager --enable remi-php70`
+`yum-config-manager --enable remi-php71`
 
 Next, install PHP7-FPM and some additional packages for the Nextcloud installation.
 
-`yum install php php-mysql php-pecl-zip php-xml php-mbstring php-gd php-fpm php-intl`
+Direct the system to use PHP 7.1 and issue installation command:
+
+`yum install php71-php php-mbstring php-zip php71-php-opcache php71-php-mysql php71-php-pecl-imagick php71-php-intl php71-php-mcrypt php71-php-pdo php-ZendFramework-Db-Adapter-Pdo-Mysql php71-php-pecl-zip php71-php-mbstring php71-php-gd php71-php-xml -y`
 
 Now, check the PHP version from server terminal to verify that PHP installed correctly.
 
