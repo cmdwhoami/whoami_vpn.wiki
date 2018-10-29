@@ -23,8 +23,6 @@ Install Remi and EPEL repository packages:
 
 `yum install -y epel-release`
 
-`rpm -Uvh http://rpms.remirepo.net/enterprise/remi-release-7.rpm`
-
 Now install Nginx from the EPEL repository:
 
 `yum -y install nginx`
