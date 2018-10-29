@@ -386,7 +386,7 @@ server {
 
 Save the file and exit vi.
 
-Now test the Nginx configuration to ensure that there are no error,s- Then restart the service.
+Now test the Nginx configuration to ensure that there are no errors Then restart the service.
 
 `nginx -t`
 
