@@ -384,10 +384,6 @@ server {
     }
 }</pre>
 
-> **note2self**: I had to comment out 'add_header X-Frame-Options "SAMEORIGIN";'.
-
-> see- [#8550](https://github.com/nextcloud/server/issues/8550) | [#8207](https://github.com/nextcloud/server/issues/8207)
-
 Save the file and exit vi.
 
 Now test the Nginx configuration to ensure that there are no error,s- Then restart the service.
