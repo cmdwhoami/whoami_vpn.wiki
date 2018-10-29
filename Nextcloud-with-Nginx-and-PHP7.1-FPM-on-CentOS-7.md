@@ -359,7 +359,7 @@ server {
         # Before enabling Strict-Transport-Security headers please read into
         # this topic first.
         add_header Strict-Transport-Security "max-age=15768000; 
-		includeSubDomains; preload;";
+        includeSubDomains; preload;";
         #
         # WARNING: Only add the preload option once you read about
         # the consequences in https://hstspreload.org/. This option
