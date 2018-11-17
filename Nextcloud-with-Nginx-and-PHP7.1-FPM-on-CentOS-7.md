@@ -29,8 +29,6 @@ Now install Nginx from the EPEL repository:
 
 `yum -y install nginx`
 
-The default PHP version on CentOS 7 is PHP 5.4 and Nextcloud 14 requires PHP 7 or above, in this step we will install PHP version 7.
-
 Next, you need to install yum-utils, a collection of useful programs for managing yum repositories and packages. It has tools that basically extend yum’s default features.
 
 It can be used for managing (enabling or disabling) yum repositories as well as packages without any manual configuration and so much more.
