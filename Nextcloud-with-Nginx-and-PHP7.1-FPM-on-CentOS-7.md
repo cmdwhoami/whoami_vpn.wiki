@@ -81,7 +81,7 @@ env[PATH] = /usr/local/bin:/usr/bin:/bin
 env[TMP] = /tmp
 env[TMPDIR] = /tmp
 env[TEMP] = /tmp</pre>
-Save the file and exit the vim editor.
+Save the file and exit the vi editor.
 
 Next, create a new directory for the session path in the '/var/lib/' directory, and change the owner to the 'nginx' user.
 
