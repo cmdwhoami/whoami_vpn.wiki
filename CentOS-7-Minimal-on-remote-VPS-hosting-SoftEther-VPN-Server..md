@@ -161,7 +161,7 @@ Change access permissions to the init script.
 
 `chmod 755 /etc/init.d/vpnserver`
 
-If you don't want the vpn server to create any logs you can block root write access to the log folders by changing attributes and making imitable.
+If you'd like to prevent the vpn server from creating logs and logging IP addresses you can block root write access to the log folders by changing attributes and making them imitable.
 
 Make sure you are in /usr/local/vpnserver
 
