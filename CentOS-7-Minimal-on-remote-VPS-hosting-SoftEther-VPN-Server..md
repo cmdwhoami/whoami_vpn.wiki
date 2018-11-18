@@ -1,4 +1,8 @@
 # SoftEther VPN Server on remote CentOS 7 VPS
+
+## Introduction
+The purpose of this Wiki is to describe how to install SoftEther VPN Server on CentOS 7 Minimal on a remote Virtual Private Server and set up SoftEther to tunnel IPv4 in order to use the remote IP address of the VPS. SoftEther VPN is an open source VPN solution that can be used for a secure remote access VPN.
+
 ## Server Requirements 
 OpenVZ Linux VPS (the smallest plan will do the job). I.e. 
 
@@ -24,6 +28,30 @@ This configuration consists of two main parts. The first is installing SoftEther
 Open up putty and enter the IP address provided by your VPS provider, leave port as 22, and click open.
 
 Log in as root and enter your password.
+
+The first thing we are going to do is update CentOS to make sure all out packages are up to date.
+
+`yum -y update`
+
+Next we're going to create a user in order to help protect our server. In my example my user will be "whoami". Then we will set a password for the new user.
+
+`usradd whoami`
+
+`passwd whoami`
+
+Now we are going to give our new user sudo privileges.
+
+`visudo`
+
+ 
+
+
+
+
+
+
+
+
 
 
 
