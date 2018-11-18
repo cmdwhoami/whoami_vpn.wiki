@@ -39,7 +39,7 @@ Next we're going to create a user in order to help protect our server. In my exa
 
 `passwd whoami`
 
-Now we are going to give our new user sudo privileges.
+Now we're going to give our new user sudo privileges.
 
 `visudo`
 
