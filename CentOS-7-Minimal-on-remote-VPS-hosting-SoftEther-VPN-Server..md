@@ -173,11 +173,11 @@ Make sure you are in /usr/local/vpnserver
 
 `chattr +i security_log`
 
-Now it's time to start up the VPN server.
+Now we're ready to start the VPN server.
 
 `/etc/init.d/vpnserver start`
 
-Last but not least, activate the VPN service.
+And activate the VPN service.
 
 `chkconfig --add vpnserver`
 
