@@ -280,6 +280,10 @@ add
 
 <pre>net.ipv4.ip_forward = 1</pre>
 
+Load the changes by
+
+`sysctl -p`
+
 Enable and start dnsmasq
 
 `systemctl enable dnsmasq`
