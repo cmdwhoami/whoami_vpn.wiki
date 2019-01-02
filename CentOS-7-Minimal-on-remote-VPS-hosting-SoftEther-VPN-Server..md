@@ -132,26 +132,56 @@ Copy and paste the script below into the file.
 
 DAEMON=/usr/local/vpnserver/vpnserver
 LOCK=/var/lock/subsys/vpnserver
-test -x $DAEMON || exit 0
-case "$1" in
-start)
-$DAEMON start
-touch $LOCK
+TAP_ADDR=192.168.30.1
+TAP_INTERFACE=tap_soft
+
+     test -x $DAEMON || exit 0
+     case "$1" in
+     start)
+     $DAEMON start
+     touch $LOCK
+     sleep 3
+#####################################################
+#       Push IPv4 to TAP_INTERFACE.                      
+#####################################################
+#
+# Assign $TAP_ADDR to our tap interface
+/sbin/ifconfig $TAP_INTERFACE $TAP_ADDR
+#
+#####################################################
+#             End of push.                                         
+#####################################################
+     sleep 3
+     service dnsmasq start
 ;;
-stop)
-$DAEMON stop
-rm $LOCK
+     stop)
+     $DAEMON stop
+     rm $LOCK
 ;;
 restart)
-$DAEMON stop
-sleep 3
-$DAEMON start
+     $DAEMON stop
+     sleep 3
+     $DAEMON start
+     sleep 3
+######################################################
+#       Push IPv4 to TAP_INTERFACE.                       
+######################################################
+#
+# Assign $TAP_ADDR to our tap interface
+/sbin/ifconfig $TAP_INTERFACE $TAP_ADDR
+#
+######################################################
+#               End of push.                                        
+######################################################
+     sleep 3
+     service dnsmasq restart
 ;;
 *)
-echo "Usage: $0 {start|stop|restart}"
-exit 1
-esac
-exit 0</pre>
+     echo "Usage: $0 {start|stop|restart}"
+     exit 1
+     esac
+exit 0
+</pre>
 
 Now create directory /var/lock/subsys (the directory may already exist).
 
@@ -207,6 +237,8 @@ Then we will load our dnsmasq.conf
 
 `vi /etc/dnsmasq.conf`
 
+
+Copay and paste the script below to the file.
 <pre>##################################################################################
 # SoftEther VPN server dnsmasq.conf
 ################################################################################## Interface Settings
