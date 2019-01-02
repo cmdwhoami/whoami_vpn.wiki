@@ -280,7 +280,7 @@ add
 
 <pre>net.ipv4.ip_forward = 1</pre>
 
-Load the changes by
+Load the changes in ect/sysctl.conf with
 
 `sysctl -p`
 
