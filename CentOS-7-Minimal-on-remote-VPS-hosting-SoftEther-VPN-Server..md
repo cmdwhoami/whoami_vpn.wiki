@@ -308,8 +308,7 @@ Next enable ipv4 forwarding in systcl.conf
 
 `vi /etc/sysctl.conf`
 
-add
-
+Add the forwarding setting below to the file.
 <pre>net.ipv4.ip_forward = 1</pre>
 
 Load the changes in ect/sysctl.conf with
