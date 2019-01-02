@@ -272,6 +272,20 @@ dhcp-option=option:dns-server,192.168.30.1,1.1.1.1
 
 #########################################</pre>
 
+Next enable ipv4 forwarding in systcl.conf
+
+`vi /etc/sysctl.conf`
+
+add
+
+<pre>net.ipv4.ip_forward = 1</pre>
+
+Enable and start dnsmasq
+
+`systemctl enable dnsmasq`
+
+`systemctl start dnsmasq`
+
 
 
 
