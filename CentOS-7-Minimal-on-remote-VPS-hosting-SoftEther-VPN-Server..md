@@ -35,7 +35,7 @@ The first thing we are going to do is update CentOS to make sure all out package
 
 Next we're going to create a user in order to help protect our server. In my example my user will be "whoami". Then we will set a password for the new user.
 
-`usradd whoami`
+`useradd whoami`
 
 `passwd whoami`
 
@@ -180,6 +180,99 @@ Now we're ready to start the VPN server.
 And activate the VPN service.
 
 `chkconfig --add vpnserver`
+
+Now install dnsmasq, our dhcp server for the tap_interface we will be using.
+
+`yum install dnsmasq -y`
+
+I like to use itables so will will remove firewalld and installing iptables-services.
+
+`systemctl disable firewalld`
+
+`systemctl stop firewalld`
+
+`yum remove firewalld -y`
+
+`yum install iptables-services -y`
+
+`systemctl enable iptables`
+
+Now change dnsmasq.conf to dnsmasq.backup.
+
+`cd /etc`
+
+`mv dnsmasq.conf /etc/dnsmasq.backup`
+
+Then we will load our dnsmasq.conf
+
+`vi /etc/dnsmasq.conf`
+
+`##################################################################################
+# SoftEther VPN server dnsmasq.conf
+################################################################################## Interface Settings
+
+# If you want dnsmasq to listen for DHCP and DNS requests only on
+# specified interfaces (and the loopback) give the name of the
+# interface (eg eth0) here.
+# Repeat the line for more than one interface.
+interface=tap_soft
+
+# If you want dnsmasq to really bind only the interfaces it is listening on,
+# uncomment this option. About the only time you may need this is when
+# running another nameserver on the same machine.
+bind-interfaces
+
+################################################################################## Options
+
+# Uncomment this to enable the integrated DHCP server, you need
+# to supply the range of addresses available for lease and optionally
+# a lease time. If you have more than one network, you will need to
+# repeat this for each network on which you want to supply DHCP
+# service.
+dhcp-range=192.168.30.10,192.168.30.255,12h
+
+# Override the default route supplied by dnsmasq, which assumes the
+# router is the same machine as the one running dnsmasq.
+dhcp-option=3,192.168.30.1
+
+# If you don't want dnsmasq to poll /etc/resolv.conf or other resolv
+# files for changes and re-read them then uncomment this.
+no-poll
+
+# If you don't want dnsmasq to read /etc/resolv.conf or any other
+# file, getting its servers from this file instead (see below), then
+# uncomment this.
+no-resolv
+
+# Disable re-use of the DHCP servername and filename fields as
+# extra option space. This makes extra space available in the
+# DHCP packet for options but can, rarely, confuse old or broken
+# clients. This flag forces "simple and safe" behavior to avoid
+# problems in such a case.
+dhcp-no-override
+
+# Never forward addresses in the non-routed address spaces.
+bogus-priv
+
+################################################################################## External DNS Servers
+
+# Use this DNS servers for incoming DNS requests = Cloudflare
+server=1.1.1.1
+server=1.0.0.1
+
+#########################################
+
+################################################################################## Client DNS Servers
+
+# Let's send these DNS Servers to clients.
+# The first IP is the IPv4 address that are already assigned to the tap_soft
+
+# Set IPv4 DNS server for client machines
+dhcp-option=option:dns-server,192.168.30.1,1.1.1.1
+
+#########################################`
+
+
 
 
 
