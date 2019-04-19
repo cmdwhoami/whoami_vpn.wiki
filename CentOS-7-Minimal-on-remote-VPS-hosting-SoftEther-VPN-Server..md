@@ -336,8 +336,17 @@ Change SSH Port & Disable root login
 
 `vi /etc/ssh/sshd_config`
 
-Scroll down to `#port: 22`
+Scroll down to **#port: 22**
 Uncomment and change to desired port number between 1024 and 32,767
+
+Change **AddressFamily all** from “all” to “inet” in sshd_config and uncomment :
+`AddressFamily inet`
+
+Scroll down to **#permitrootlogin yes**
+Uncomment and change to no
+`permitrootlogin no`
+
+
 
 
 
