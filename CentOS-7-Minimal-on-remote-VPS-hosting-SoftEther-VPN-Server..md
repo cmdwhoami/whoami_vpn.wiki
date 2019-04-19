@@ -332,6 +332,12 @@ Make sure you are in /usr/local/vpnserver
 
 `chattr +i security_log`
 
+Change SSH Port & Disable root login
+
+`vi /etc/ssh/sshd_config`
+
+Scroll down to `#port: 22`
+Uncomment and change to desired port number between 1024 and 32,767
 
 
 
