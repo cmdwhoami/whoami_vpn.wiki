@@ -31,7 +31,7 @@ Log in as root and enter your password.
 
 The first thing we are going to do is update CentOS to make sure all out packages are up to date.
 
-`yum -y update`
+`yum -y upgrade`
 
 Next we're going to create a user in order to help protect our server. In my example my user will be "whoami". Then we will set a password for the new user.
 
