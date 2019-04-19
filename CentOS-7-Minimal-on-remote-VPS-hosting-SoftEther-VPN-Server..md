@@ -195,18 +195,6 @@ Change access permissions to the init script.
 
 `chmod 755 /etc/init.d/vpnserver`
 
-If you'd like to prevent the vpn server from creating logs and logging IP addresses you can block root write access to the log folders by changing attributes and making them imitable.
-
-Make sure you are in /usr/local/vpnserver
-
-`cd /usr/local/vpnserver`
-
-`chattr +i server_log`
-
-`chattr +i packet_log` 
-
-`chattr +i security_log`
-
 Now we're ready to start the VPN server.
 
 `/etc/init.d/vpnserver start`
@@ -331,6 +319,18 @@ Enable and start dnsmasq
 `systemctl enable dnsmasq`
 
 `systemctl start dnsmasq`
+
+If you'd like to prevent the vpn server from creating logs and logging IP addresses you can block root write access to the log folders by changing attributes and making them imitable.
+
+Make sure you are in /usr/local/vpnserver
+
+`cd /usr/local/vpnserver`
+
+`chattr +i server_log`
+
+`chattr +i packet_log` 
+
+`chattr +i security_log`
 
 
 
