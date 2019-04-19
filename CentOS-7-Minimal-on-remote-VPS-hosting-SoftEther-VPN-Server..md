@@ -303,12 +303,15 @@ dhcp-option=option:dns-server,192.168.30.1,1.1.1.1
 
 #########################################</pre>
 
-Next enable ipv4 forwarding in systcl.conf
+Next enable ipv4 forwarding and if your not going to be running a dual stack disable IPv6 in systcl.conf 
 
 `vi /etc/sysctl.conf`
 
 Add the forwarding setting below to the file.
-<pre>net.ipv4.ip_forward = 1</pre>
+<pre>net.ipv4.ip_forward = 1
+net.ipv6.conf.all.disable_ipv6 = 1
+net.ipv6.conf.default.disable_ipv6 = 1
+</pre>
 
 Load the changes in ect/sysctl.conf with
 
@@ -332,6 +335,34 @@ Make sure you are in /usr/local/vpnserver
 
 `chattr +i security_log`
 
+### Ensuring Security by Limiting Administration Connection Sources
+
+In order to prevent unauthorized users from connecting to the VPN Server and performing administration tasks, the VPN Server is protected by two passwords, one for connection to the entire VPN Server Administration Mode and the other for connection to individual Virtual Hub Administration Mode. However, password protection alone may not always be sufficient to protect against unauthorized administration access. For this reason, access can be limited to those administration connection sources with a pre-designated IP address.
+
+By creating a text file named [adminip.txt] on the directory on which the VPN Server is installed (the directory containing the vpnserver executable files) and performing a suitable description on said text file, it is possible to set IP addresses which permit access to the entire VPN Server or to each of the Virtual Hubs from the Server Administration Manager or vpncmd utility.
+
+Create the [adminip.txt] file on the same directory as the vpnserver program. Rewriting of this file is recognized by the vpnserver in real time so the VPN Server does not have to be re-launched after setting up the file or rewriting its contents (the set contents are automatically reflected).
+When an adminip.txt file does not exist, the IP addresses of administration connection sources are not filtered so administration access is permitted for all IP addresses (no adminip.txt file exists in default).
+
+### How to Write adminip.txt Files
+The adminip.txt file should contain one rule per line. When end of a line starts with # or //, the line is treated as a comment and is ignored. When an adminip.txt file exists, all source IP addresses are denied administration access in default. Write the source IP addresses for which administration access is to be granted in the adminip.txt file, with one IP address to each line.
+
+<pre> #################################
+##   SoftEther VPN adminip.txt         
+#################################
+##  Admin
+####################
+#
+192.168.30.0/24
+941.55.19.717
+####################         
+##  Virtual Hubs
+####################
+#
+*  DEFAULT</pre>
+
+
+
 Change SSH Port & Disable root login
 
 `vi /etc/ssh/sshd_config`
@@ -347,7 +378,45 @@ Uncomment and change to no
 `permitrootlogin no`
 
 ### Creating and using SSH keys:
-To generate a set of RSA keys, launch the PuTTYgen utility. RSA is a cryptosystem for public-key encryption. On the PuTTYgen Key Generator screen, make sure the "SSH-2 RSA" option is selected, then click the “Generate” button, and move your mouse around the area, as instructed on the screen. This will generate some randomness and will take a few seconds to complete, as seen in the progress bar. Once complete, you will see a generated public/private key pair. In the "Key comment:" field you can enter any server name you like to help you identify the generated key pair. Click the "Save public key," choose location to save it, name the file as you like ( [*] public_key )and click "Save." On the PuTTY Key Generator screen, click the "Save private key" On the "PuTTYgen Warning" window, click "Yes." Choose the location to save the filename the file as you like, and click "Save." The location of the files can be the same, but ensure that only you have access to it and that you do not lose the keys. Next, right click in the text field beneath, "Public key for pasting into OpenSSH authorized_keys file:" and choose "Select All." Right click again and choose "Copy." Now, you will save your copied public key log to the CentOS server. Open the terminal and at the command prompt type
+To generate a set of RSA keys, launch the PuTTYgen utility. RSA is a cryptosystem for public-key encryption. On the PuTTYgen Key Generator screen, make sure the "SSH-2 RSA" option is selected, then click the “Generate” button, and move your mouse around the area, as instructed on the screen. This will generate some randomness and will take a few seconds to complete, as seen in the progress bar. Once complete, you will see a generated public/private key pair. In the "Key comment:" field you can enter any server name you like to help you identify the generated key pair. Click the "Save public key," choose location to save it, name the file as you like ( [*] public_key )and click "Save." On the PuTTY Key Generator screen, click the "Save private key" On the "PuTTYgen Warning" window, click "Yes." Choose the location to save the filename the file as you like, and click "Save." The location of the files can be the same, but ensure that only you have access to it and that you do not lose the keys. Next, right click in the text field beneath, "Public key for pasting into OpenSSH authorized_keys file:" and choose "Select All." Right click again and choose "Copy." Now, you will save your copied public key log to the CentOS server. Open the terminal and at the command prompt type:
+
+**As sudo user (whoami)**
+
+`su whoami`
+
+ *DO NOT do these commands below using sudo or as root user.
+
+`mkdir ~/.ssh`
+
+` chmod 0700 ~/.ssh`
+
+`touch ~/.ssh/authorized_keys`
+
+`chmod 0644 ~/.ssh/authorized_keys`
+
+`vi ~/.ssh/authorized_keys`
+
+On the editor screen, press the Insert ( i ) key and right click your mouse to paste the copied public key. Press the Esc. key, type :wq and press Enter to save the file and exit.
+
+To configure the PuTTY profile in your Windows PC, open the PuTTY utility. In the "Hostname (or IP address)" field enter your server's IP address. 
+
+In the "Port" field, enter your custom port configured earlier.  
+
+Make sure the "Connection type:" is SSH. 
+
+In the "Category:" section on the left pane under “Connection,” choose "**Data**." 
+
+In the "**Auto-login username**" field, enter the username you created.  
+
+Go to the "**Category**:" section in the left pane and under “**Connection**,” expand "**SSH**." 
+
+Under "**SSH**," highlight "**Auth**" to access the Options controlling SSH authentication screen.
+
+In the "Authentication parameters" section click the "**Browse**..." button and browse to the location where your private key file is stored. Choose it and click "Open." 
+
+In the "Category:" section in the left pane, highlight "**Session**," and enter a chosen name for the profile in the "Saved Sessions" field and click “Save.” Choose the newly saved profile, and click "Open" to connect to your server using the SSH key pair.
+
+
 
 
 
