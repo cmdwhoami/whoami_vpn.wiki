@@ -211,7 +211,14 @@ Now we're ready to start the VPN server.
 
 `/etc/init.d/vpnserver start`
 
-And activate the VPN service.
+Don't be alarmed by the errors:
+SIOCSIFADDR: No such device
+tap_soft: unknown interface: No such device
+dnsmasq: unrecognized service
+
+We haven't created a tap interface or installed dnsmasq yet.
+
+And activate the VPN service by:
 
 `chkconfig --add vpnserver`
 
