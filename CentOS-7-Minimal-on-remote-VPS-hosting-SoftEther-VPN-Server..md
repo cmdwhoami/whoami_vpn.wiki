@@ -115,6 +115,10 @@ Change access permissions to the files.
 
 `chmod 700 vpncmd`
 
+CD out of the folder.
+
+`cd`
+
 Next we're going to create a init script to start the SoftEther at boot.
 
 `vi /etc/init.d/vpnserver`
