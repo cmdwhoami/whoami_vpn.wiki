@@ -29,7 +29,7 @@ Open up putty and enter the IP address provided by your VPS provider, leave port
 
 Log in as root and enter your password.
 
-The first thing we are going to do is update CentOS to make sure all out packages are up to date.
+The first thing we are going to do is update CentOS to make sure all packages are up to date.
 
 `yum -y upgrade`
 
