@@ -343,6 +343,12 @@ Make sure you are in /usr/local/vpnserver
 
 `chattr +i security_log`
 
+If you receive the error message: <pre>-bash: chattr: command not found</pre>
+
+This will install chattr
+
+`yum install e2fsprogs`
+
 ### Ensuring Security by Limiting Administration Connection Sources
 
 In order to prevent unauthorized users from connecting to the VPN Server and performing administration tasks, the VPN Server is protected by two passwords, one for connection to the entire VPN Server Administration Mode and the other for connection to individual Virtual Hub Administration Mode. However, password protection alone may not always be sufficient to protect against unauthorized administration access. For this reason, access can be limited to those administration connection sources with a pre-designated IP address.
