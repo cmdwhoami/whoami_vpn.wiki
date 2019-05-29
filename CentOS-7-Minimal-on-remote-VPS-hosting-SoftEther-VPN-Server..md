@@ -43,6 +43,10 @@ Now we're going to give our new user sudo privileges.
 
 `visudo`
 
+If you receive the error message: <pre>-bash: visudo: command not found</pre>
+
+`yum install sudo`
+
 Scroll down until you see:
 <pre>## The COMMANDS section may have other options added to it.
 ##
