@@ -236,6 +236,10 @@ Now change dnsmasq.conf to dnsmasq.backup.
 
 `mv dnsmasq.conf /etc/dnsmasq.backup`
 
+Then back out of /etc
+
+`cd`
+
 Then we will load our dnsmasq.conf
 
 `vi /etc/dnsmasq.conf`
