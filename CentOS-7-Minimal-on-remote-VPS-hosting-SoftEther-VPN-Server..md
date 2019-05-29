@@ -395,7 +395,7 @@ Scroll down to **#permitrootlogin yes**
 Uncomment and change to no
 `permitrootlogin no`
 
-Now restart sshd
+Now restart sshd to apply changes.
 
 `service sshd restart`
 
