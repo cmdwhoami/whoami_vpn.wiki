@@ -395,6 +395,10 @@ Scroll down to **#permitrootlogin yes**
 Uncomment and change to no
 `permitrootlogin no`
 
+Now restart sshd
+
+`service sshd restart`
+
 ### Creating and using SSH keys:
 To generate a set of RSA keys, launch the PuTTYgen utility. RSA is a cryptosystem for public-key encryption. On the PuTTYgen Key Generator screen, make sure the "SSH-2 RSA" option is selected, then click the “Generate” button, and move your mouse around the area, as instructed on the screen. This will generate some randomness and will take a few seconds to complete, as seen in the progress bar. Once complete, you will see a generated public/private key pair. In the "Key comment:" field you can enter any server name you like to help you identify the generated key pair. Click the "Save public key," choose location to save it, name the file as you like ( [*] public_key )and click "Save." On the PuTTY Key Generator screen, click the "Save private key" On the "PuTTYgen Warning" window, click "Yes." Choose the location to save the filename the file as you like, and click "Save." The location of the files can be the same, but ensure that only you have access to it and that you do not lose the keys. Next, right click in the text field beneath, "Public key for pasting into OpenSSH authorized_keys file:" and choose "Select All." Right click again and choose "Copy." Now, you will save your copied public key log to the CentOS server. Open the terminal and at the command prompt type:
 
