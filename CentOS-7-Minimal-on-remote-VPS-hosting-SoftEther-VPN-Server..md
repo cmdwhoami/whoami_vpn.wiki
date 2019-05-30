@@ -418,7 +418,11 @@ In the "Category:" section in the left pane, highlight "**Session**," and enter 
 
 
 ## Firewall using iptables
-If you followed my CentOS 7 Minimal guide so far, firewalld was ripped out and the iptables-services package was installed. Configure the IP addresses for your network.
+If you followed my CentOS 7 Minimal guide so far, firewalld was ripped out and the iptables-services package was installed. Configure the IP addresses and firewall for your network.
+
+From the root directory
+
+`sudo su`
 
 Create file, `vi softether.fw`
 
