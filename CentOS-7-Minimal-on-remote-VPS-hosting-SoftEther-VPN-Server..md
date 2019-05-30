@@ -426,6 +426,16 @@ From the root directory
 
 Create file, `vi softether.fw`
 
+Make sure you change lines
+
+<pre># Allow incoming SSH</pre>
+
+To your IP address and ssh port.
+
+<pre># NAT using Local Bridge</pre>
+
+To your server IP address.
+
 <pre>
 #!/bin/bash
 #
@@ -462,8 +472,11 @@ iptables -A INPUT -i tap_soft -s 192.168.30.1/24 -m state --state NEW,ESTABLISHE
 iptables -A OUTPUT -o tap_soft -s 192.168.30.1/24 -m state --state NEW -j ACCEPT
 
 # Allow incoming SSH
-iptables -A INPUT -i venet0 -p tcp -s 97.102.166.216 --dport 19780 -m state --state NEW,ESTABLISHED -j ACCEPT
+# 192.168.30.1/24 = Local Bridge & SoftEther VPN Clients (dnsmasq)
+# 92.178.16.26 = SoftEther VPN Server's network interface (Local IP if behind NAT or Public IP of VPS)
 iptables -A INPUT -i venet0 -p tcp -s 192.168.30.1/24 --dport 19780 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A INPUT -i venet0 -p tcp -s 92.178.16.26 --dport 19780 -m state --state NEW,ESTABLISHED -j ACCEPT
+
 
 # Allow incoming HTTPS for SoftEther (default)
 iptables -A INPUT -i venet0 -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
