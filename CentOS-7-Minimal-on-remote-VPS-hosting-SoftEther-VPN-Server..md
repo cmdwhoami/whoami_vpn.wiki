@@ -439,9 +439,171 @@ In the "Authentication parameters" section click the "**Browse**..." button and 
 In the "Category:" section in the left pane, highlight "**Session**," and enter a chosen name for the profile in the "Saved Sessions" field and click “Save.” Choose the newly saved profile, and click "Open" to connect to your server using the SSH key pair.
 
 
+## Firewall using iptables
+If you followed my CentOS 7 Minimal guide so far, firewalld was ripped out and the iptables-services package was installed. Configure the IP addresses for your network.
+
+Create file, `vi softether.fw`
+
+<pre>
+#!/bin/bash
+#
+#######################################################################
+#      iptables rules
+#######################################################################
+#
+# Flush current V4 polices
+iptables -t nat -F
+iptables -t mangle -F
+iptables -F
+iptables -X
+
+# Set default chain policies
+iptables -P INPUT DROP
+iptables -P FORWARD DROP
+iptables -P OUTPUT DROP
+
+# Allow loopback on localhost
+iptables -A INPUT -i lo -j ACCEPT
+#iptables -A INPUT ! -i lo -s 127.0.0.0/8 -j REJECT
+iptables -A OUTPUT -o lo -j ACCEPT
+
+# Allow ping and ICMP error returns
+#iptables -A INPUT -p icmp -m state --state NEW --icmp-type 8 -j ACCEPT
+#iptables -A INPUT -p icmp -m state --state ESTABLISHED,RELATED -j ACCEPT
+#iptables -A OUTPUT -p icmp -j ACCEPT
+
+# Allow forwarding traffic from tap interface only
+iptables -A FORWARD -i tap_soft -o venet0 -s 192.168.30.1/24 -j ACCEPT
+
+# Allow traffic on tap interface
+iptables -A INPUT -i tap_soft -s 192.168.30.1/24 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A OUTPUT -o tap_soft -s 192.168.30.1/24 -m state --state NEW -j ACCEPT
+
+# Allow incoming SSH
+iptables -A INPUT -i venet0 -p tcp -s 97.102.166.216 --dport 19780 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A INPUT -i venet0 -p tcp -s 192.168.30.1/24 --dport 19780 -m state --state NEW,ESTABLISHED -j ACCEPT
+
+# Allow incoming HTTPS for SoftEther (default)
+iptables -A INPUT -i venet0 -p tcp --dport 443 -m state --state NEW,ESTABLISHED -j ACCEPT
+
+# Allow incoming OpenVPN
+#iptables -A INPUT -i venet0 -p udp --dport 1194 -m state --state NEW,ESTABLISHED -j ACCEPT
+
+# Allow incoming IPsec
+#iptables -A INPUT -i venet0 -p udp --dport 500 -m state --state NEW,ESTABLISHED -j ACCEPT
+#iptables -A INPUT -i venet0 -p udp --dport 4500 -m state --state NEW,ESTABLISHED -j ACCEPT
+
+# Allow incoming Network Speed tool
+#iptables -A INPUT -i venet0 -p tcp --dport 9821 -m state --state NEW,ESTABLISHED -j ACCEPT
+
+# Allow outgoing DNS
+iptables -A OUTPUT -o tap_soft -s 192.168.30.1/24 -p tcp --dport 53 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A OUTPUT -o tap_soft -s 192.168.30.1/24 -p udp --dport 53 -m state --state NEW,ESTABLISHED -j ACCEPT
+
+# Allow incoming DNS & DHCP (dnsmasq)
+iptables -A INPUT -i tap_soft -p udp --dport 67 -m state --state NEW,ESTABLISHED -j ACCEPT
+iptables -A INPUT -i tap_soft -p tcp --sport 53 -m state --state ESTABLISHED -j ACCEPT
+iptables -A INPUT -i tap_soft -p udp --sport 53 -m state --state ESTABLISHED -j ACCEPT
 
 
+# Allow established sessions to receive traffic
+iptables -A INPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -m state --state ESTABLISHED,RELATED -j ACCEPT
+iptables -A OUTPUT -m state --state ESTABLISHED,RELATED -j ACCEPT
 
+# Drop null packets
+iptables -I INPUT -p tcp --tcp-flags ALL NONE -j DROP
+
+# Drop syn-flood packets
+iptables -I INPUT -p tcp ! --syn -m state --state NEW -j DROP
+
+# Drop XMAS packets
+iptables -I INPUT -p tcp --tcp-flags ALL ALL -j DROP
+
+# Drop ping and ICMP requests
+iptables -A INPUT --proto icmp -j DROP
+
+# NAT using Local Bridge
+# 192.168.30.0/24 = Local Bridge & SoftEther VPN Clients (dnsmasq)
+# 192.168.0.12 = SoftEther VPN Server's network interface (Local IP if behind NAT or Public IP of VPS)
+iptables -t nat -A POSTROUTING -s 192.168.30.0/24 -j SNAT --to-source 192.168.0.12
+
+##########################
+
+# Save Changes
+service iptables save
+
+# Service
+service iptables restart
+
+#######################################################################
+#      End of rules
+#######################################################################
+
+#######################################################################
+#      ip6tables rules
+#######################################################################
+#
+# Flush current V6 polices
+ip6tables -t nat -F
+ip6tables -t mangle -F
+ip6tables -F
+ip6tables -X
+
+# Set default chain policies
+ip6tables -P INPUT DROP
+ip6tables -P FORWARD DROP
+ip6tables -P OUTPUT DROP
+
+###########################
+
+# Save Changes
+service ip6tables save
+
+# Service
+service ip6tables restart
+
+#######################################################################
+#      End of rules
+#######################################################################</pre>
+
+Make softether.fw executable.
+
+`chmod +x softether.fw`
+
+Make a default iptables script from updating, troubleshooting ect...
+
+`vi default.fw`
+
+<pre>
+ #!/bin/bash
+#
+#######################################################################
+#      iptables rules
+#######################################################################
+#
+# Flush current V4 polices
+iptables -t nat -F
+iptables -t mangle -F
+iptables -F
+iptables -X
+
+# Set default chain policies
+iptables -P INPUT ACCEPT
+iptables -P FORWARD ACCEPT
+iptables -P OUTPUT ACCEPT
+
+##########################
+
+# Save Changes
+service iptables save
+
+# Service
+service iptables restart</pre>
+
+Make default.fw executable.
+
+`chmod +x default.fw`
 
 
 
