@@ -331,6 +331,15 @@ Enable and start dnsmasq
 
 `systemctl start dnsmasq`
 
+I strongly suggest changing your nameservers to use Cloudflare DNS.
+
+This can be done by
+
+`vi /etc/resolv.conf`
+
+<pre>nameserver 1.1.1.1
+nameserver 1.0.0.1</pre>
+
 If you'd like to prevent the vpn server from creating logs and logging IP addresses you can block root write access to the log folders by changing attributes and making them imitable.
 
 Make sure you are in /usr/local/vpnserver
