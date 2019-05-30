@@ -605,6 +605,21 @@ Make default.fw executable.
 
 `chmod +x default.fw`
 
+To run your iptables script `./softether.fw` or `./default.fw`
+
+Make sure you don't lock yourself out of the server with your rules. I recommend opening up another ssh session to test them before closing your session after running the script.
+
+Restart the VPN server.
+
+`service vpnserver restart`
+
+If you get error message:
+
+<pre>/etc/init.d/vpnserver: line 49: /sbin/ifconfig: No such file or directory</pre>
+
+Install net-tools.
+
+`yum install net-tools -y`
 
 
 
