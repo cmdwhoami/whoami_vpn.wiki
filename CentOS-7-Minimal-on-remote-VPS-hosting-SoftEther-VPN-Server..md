@@ -426,15 +426,13 @@ From the root directory
 
 Create file, `vi softether.fw`
 
-Make sure you change lines
-
-<pre># Allow incoming SSH</pre>
-
-To your IP address and ssh port.
+***Make sure you change lines** <pre># Allow incoming SSH</pre> To your IP address and ssh port or you will lock yourself out of your server.
 
 <pre># NAT using Local Bridge</pre>
 
-To your server IP address.
+To your VPS IP address to forward VPN traffic.
+
+### copy and paste the iptables script to softether.fw and make appropriate changes.
 
 <pre>
 #!/bin/bash
