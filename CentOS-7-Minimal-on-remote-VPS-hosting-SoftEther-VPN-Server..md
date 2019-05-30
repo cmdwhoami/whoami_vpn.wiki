@@ -358,39 +358,8 @@ This will install chattr
 
 `yum install e2fsprogs`
 
-### Ensuring Security by Limiting Administration Connection Sources
 
-In order to prevent unauthorized users from connecting to the VPN Server and performing administration tasks, the VPN Server is protected by two passwords, one for connection to the entire VPN Server Administration Mode and the other for connection to individual Virtual Hub Administration Mode. However, password protection alone may not always be sufficient to protect against unauthorized administration access. For this reason, access can be limited to those administration connection sources with a pre-designated IP address.
-
-By creating a text file named [adminip.txt] on the directory on which the VPN Server is installed (the directory containing the vpnserver executable files) and performing a suitable description on said text file, it is possible to set IP addresses which permit access to the entire VPN Server or to each of the Virtual Hubs from the Server Administration Manager or vpncmd utility.
-
-Create the [adminip.txt] file on the same directory as the vpnserver program. Rewriting of this file is recognized by the vpnserver in real time so the VPN Server does not have to be re-launched after setting up the file or rewriting its contents (the set contents are automatically reflected).
-When an adminip.txt file does not exist, the IP addresses of administration connection sources are not filtered so administration access is permitted for all IP addresses (no adminip.txt file exists in default).
-
-### How to Write adminip.txt Files
-The adminip.txt file should contain one rule per line. When end of a line starts with # or //, the line is treated as a comment and is ignored. When an adminip.txt file exists, all source IP addresses are denied administration access in default. Write the source IP addresses for which administration access is to be granted in the adminip.txt file, with one IP address to each line.
-
-`cd /usr/local/vpnserver`
-
-`vi adminip.txt`
-
-<pre> #################################
-##   SoftEther VPN adminip.txt         
-#################################
-##  Admin
-####################
-#
-192.168.30.0/24
-941.55.19.717
-####################         
-##  Virtual Hubs
-####################
-#
-*  DEFAULT</pre>
-
-
-
-Change SSH Port & Disable root login
+## Change SSH Port & Disable root login
 
 `vi /etc/ssh/sshd_config`
 
@@ -630,7 +599,35 @@ Install net-tools.
 
 `yum install net-tools -y`
 
+### Ensuring Security by Limiting Administration Connection Sources
 
+In order to prevent unauthorized users from connecting to the VPN Server and performing administration tasks, the VPN Server is protected by two passwords, one for connection to the entire VPN Server Administration Mode and the other for connection to individual Virtual Hub Administration Mode. However, password protection alone may not always be sufficient to protect against unauthorized administration access. For this reason, access can be limited to those administration connection sources with a pre-designated IP address.
+
+By creating a text file named [adminip.txt] on the directory on which the VPN Server is installed (the directory containing the vpnserver executable files) and performing a suitable description on said text file, it is possible to set IP addresses which permit access to the entire VPN Server or to each of the Virtual Hubs from the Server Administration Manager or vpncmd utility.
+
+Create the [adminip.txt] file on the same directory as the vpnserver program. Rewriting of this file is recognized by the vpnserver in real time so the VPN Server does not have to be re-launched after setting up the file or rewriting its contents (the set contents are automatically reflected).
+When an adminip.txt file does not exist, the IP addresses of administration connection sources are not filtered so administration access is permitted for all IP addresses (no adminip.txt file exists in default).
+
+### How to Write adminip.txt Files
+The adminip.txt file should contain one rule per line. When end of a line starts with # or //, the line is treated as a comment and is ignored. When an adminip.txt file exists, all source IP addresses are denied administration access in default. Write the source IP addresses for which administration access is to be granted in the adminip.txt file, with one IP address to each line.
+
+`cd /usr/local/vpnserver`
+
+`vi adminip.txt`
+
+<pre> #################################
+##   SoftEther VPN adminip.txt         
+#################################
+##  Admin
+####################
+#
+192.168.30.0/24
+941.55.19.717
+####################         
+##  Virtual Hubs
+####################
+#
+*  DEFAULT</pre>
 
 
 
