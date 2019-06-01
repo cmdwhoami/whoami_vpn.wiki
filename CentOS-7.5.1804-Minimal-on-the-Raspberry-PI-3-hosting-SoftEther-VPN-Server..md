@@ -540,10 +540,12 @@ Create a simple bash script called rpi-temp.sh to see both ARM CPU and GPU tempe
     echo "CPU => $((cpu/1000))'C"
 
 Save and close the file. Set permission:
+
 `chmod +x rpi-temp.sh`
 
-Run to get temps.
-`./rip-temp.sh`
+Run to get temps:
+
+`./rpi-temp.sh`
 
 Sample outputs:
 <pre>Sat Jun  1 18:35:44 UTC 2019 @ raspberrypi
