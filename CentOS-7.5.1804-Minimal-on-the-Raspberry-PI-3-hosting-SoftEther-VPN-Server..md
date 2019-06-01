@@ -536,7 +536,7 @@ Create a simple bash script called rpi-temp.sh to see both ARM CPU and GPU tempe
     cpu=$(</sys/class/thermal/thermal_zone0/temp)
     echo "$(date) @ $(hostname)"
     echo "-------------------------------------------"
-    echo "GPU => $(/opt/vc/bin/vcgencmd measure_temp)"
+    echo "GPU => $(/bin/vcgencmd measure_temp)"
     echo "CPU => $((cpu/1000))'C"
 
 Save and close the file. Set permission:
