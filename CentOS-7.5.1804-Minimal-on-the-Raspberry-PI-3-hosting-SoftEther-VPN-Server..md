@@ -522,6 +522,10 @@ PermitRootLogin no
 Then restart sshd with `service sshd restart`.
 From here on out you have to login to ssh with the username and password you created.
 
+## Monitor CPU temp of Raspberry Pi
+
+`vcgencmd measure_temp`
+
 
 
 
