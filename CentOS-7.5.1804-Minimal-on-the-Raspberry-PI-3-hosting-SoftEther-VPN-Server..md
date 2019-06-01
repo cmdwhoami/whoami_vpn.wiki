@@ -524,10 +524,10 @@ From here on out you have to login to ssh with the username and password you cre
 
 ## Monitor CPU/GPU temp of Raspberry Pi
 
-### Raspberry Pi get temperature – Putting it all together
+### Raspberry Pi get temperature
 Create a simple bash script called rpi-temp.sh to see both ARM CPU and GPU temperature of Raspberry Pi.
 
-`vi rpi-temp.sh`
+`[root@raspberrypi ~]# vi rpi-temp.sh`
 
     #!/bin/bash
     # Script: rpi-temp.sh
@@ -539,13 +539,13 @@ Create a simple bash script called rpi-temp.sh to see both ARM CPU and GPU tempe
     echo "GPU => $(/bin/vcgencmd measure_temp)"
     echo "CPU => $((cpu/1000))'C"
 
-Save and close the file. Set permission:
+Save and close the file. 
 
-`chmod +x rpi-temp.sh`
+Set permission:
+`[root@raspberrypi ~]# chmod +x rpi-temp.sh`
 
 Run to get temps:
-
-`./rpi-temp.sh`
+`[root@raspberrypi ~]# ./rpi-temp.sh`
 
 Sample outputs:
 <pre>Sat Jun  1 18:35:44 UTC 2019 @ raspberrypi
