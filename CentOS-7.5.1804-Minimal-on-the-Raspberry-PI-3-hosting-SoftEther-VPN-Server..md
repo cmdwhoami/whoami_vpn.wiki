@@ -522,9 +522,39 @@ PermitRootLogin no
 Then restart sshd with `service sshd restart`.
 From here on out you have to login to ssh with the username and password you created.
 
-## Monitor CPU temp of Raspberry Pi
+## Monitor CPU/GPU temp of Raspberry Pi
 
-`vcgencmd measure_temp`
+### Raspberry Pi get temperature – Putting it all together
+Create a simple bash script called rpi-temp.sh to see both ARM CPU and GPU temperature of Raspberry Pi.
+
+`vi rpi-temp.sh`
+
+    #!/bin/bash
+    # Script: rpi-temp.sh
+    # Purpose: Display the ARM CPU and GPU  temperature of Raspberry Pi 2/3 
+    # -------------------------------------------------------
+    cpu=$(</sys/class/thermal/thermal_zone0/temp)
+    echo "$(date) @ $(hostname)"
+    echo "-------------------------------------------"
+    echo "GPU => $(/opt/vc/bin/vcgencmd measure_temp)"
+    echo "CPU => $((cpu/1000))'C"
+
+Save and close the file. Set permission:
+`chmod +x rpi-temp.sh`
+
+Run to get temps.
+`./rip-temp.sh`
+
+Sample outputs:
+<pre>Sat Jun  1 18:35:44 UTC 2019 @ raspberrypi
+-------------------------------------------
+GPU => temp=54.8'C
+CPU => 55'C
+</pre>
+
+
+
+
 
 
 
