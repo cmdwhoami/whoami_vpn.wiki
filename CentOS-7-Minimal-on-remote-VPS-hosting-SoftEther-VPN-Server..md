@@ -388,6 +388,10 @@ To generate a set of RSA keys, launch the PuTTYgen utility. RSA is a cryptosyste
 
 `su whoami`
 
+Then cd out of /root
+
+`cd`
+
  *DO NOT do these commands below using sudo or as root user.
 
 `mkdir ~/.ssh`
