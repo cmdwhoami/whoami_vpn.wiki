@@ -214,6 +214,10 @@ And activate the VPN service by:
 
 `chkconfig --add vpnserver`
 
+CD out of the folder.
+
+`cd`
+
 Now install dnsmasq, our dhcp server for the tap_interface we will be using.
 
 `yum install dnsmasq -y`
