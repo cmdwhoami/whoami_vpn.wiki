@@ -462,7 +462,6 @@ iptables -P OUTPUT DROP
 
 # Allow loopback on localhost
 iptables -A INPUT -i lo -j ACCEPT
-#iptables -A INPUT ! -i lo -s 127.0.0.0/8 -j REJECT
 iptables -A OUTPUT -o lo -j ACCEPT
 
 # Allow ping and ICMP error returns
@@ -523,6 +522,9 @@ iptables -I INPUT -p tcp --tcp-flags ALL ALL -j DROP
 
 # Drop ping and ICMP requests
 iptables -A INPUT --proto icmp -j DROP
+
+# Block remote packets claiming to be from a loopback address.
+iptables -A INPUT ! -i lo -s 127.0.0.0/8 -j REJECT
 
 # NAT using Local Bridge
 # 192.168.30.0/24 = Local Bridge & SoftEther VPN Clients (dnsmasq)
