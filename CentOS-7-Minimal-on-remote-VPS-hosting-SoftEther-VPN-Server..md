@@ -238,6 +238,14 @@ dnsmasq: unrecognized service
 
 We haven't created a tap interface or installed dnsmasq yet.
 
+If you get error message:
+
+<pre>/etc/init.d/vpnserver: line 49: /sbin/ifconfig: No such file or directory</pre>
+
+Install net-tools.
+
+`yum install net-tools -y`
+
 Activate the VPN service to start at boot.
 
 `chkconfig --add vpnserver`
@@ -638,18 +646,6 @@ To run your iptables script `./softether.fw` or `./default.fw`
 
 Make sure you don't lock yourself out of the server with your rules. I recommend opening up another ssh session to test them before closing your session after running the script.
 
-Restart the VPN server.
-
-`service vpnserver restart`
-
-If you get error message:
-
-<pre>/etc/init.d/vpnserver: line 49: /sbin/ifconfig: No such file or directory</pre>
-
-Install net-tools.
-
-`yum install net-tools -y`
-
 ### Ensuring Security by Limiting Administration Connection Sources
 
 In order to prevent unauthorized users from connecting to the VPN Server and performing administration tasks, the VPN Server is protected by two passwords, one for connection to the entire VPN Server Administration Mode and the other for connection to individual Virtual Hub Administration Mode. However, password protection alone may not always be sufficient to protect against unauthorized administration access. For this reason, access can be limited to those administration connection sources with a pre-designated IP address.
@@ -679,6 +675,12 @@ The adminip.txt file should contain one rule per line. When end of a line starts
 ####################
 #
 *  DEFAULT</pre>
+
+Restart the VPN server.
+
+`service vpnserver restart`
+
+Now you should be ready to configure SoftEther with SoftEther Server Manager in Windows using the GUI.
 
 
 
