@@ -202,6 +202,7 @@ Change access permissions to the init script.
 Before I start SoftEther VPN server, I block it from calling home with it's built in DDNS function to prevent it from giving up information about my server.
 
 `iptables -A OUTPUT -m state --state RELATED,ESTABLISHED -j ACCEPT`
+
 `iptables -A OUTPUT -j REJECT`
 
 Now we're ready to start & stop the VPN server in order to create the vpn_server.config so we can make changes to it in order to disable the built in DDnsClient.
