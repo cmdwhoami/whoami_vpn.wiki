@@ -205,7 +205,7 @@ Before I start SoftEther VPN server, I block it from calling home with it's buil
 
 `iptables -A OUTPUT -j REJECT`
 
-Now we're ready to start & stop the VPN server in order to create the vpn_server.config so we can make changes to it in order to disable the built in DDnsClient.
+Now we're ready to start & stop the VPN server in order to create the vpn_server.config so we can disable the built in DDnsClient.
 
 `/etc/init.d/vpnserver start`
 
@@ -213,15 +213,25 @@ Let it start, then stop it by:
 
 `/etc/init.d/vpnserver stop`
 
-Now we are going to go into the vpn_server.config to disable the DDnsClient.
+Now go into the vpn_server.config to disable the DDnsClient.
 
 `vi /usr/local/vpnserver/vpn_server.config`
 
-Go to the declare DDnsClient section and change bool Disabled from false to true like this below.
+In the declare DDnsClient section change bool Disabled from false to true like the example below.
 
 <pre> declare DDnsClient
         {
                 bool Disabled true</pre>
+
+Delete the iptables rules we used to block outgoing traffic.
+
+`iptables -D OUTPUT -j REJECT`
+
+`iptables -D OUTPUT -m state --state RELATED,ESTABLISHED -j ACCEPT`
+
+Now we're ready to start the VPN server.
+
+`/etc/init.d/vpnserver`
 
 
 Don't be alarmed by the errors:
