@@ -199,9 +199,29 @@ Change access permissions to the init script.
 
 `chmod 755 /etc/init.d/vpnserver`
 
-Now we're ready to start the VPN server.
+Before I start SoftEther VPN server, I block it from calling home with it's built in DDNS function to prevent it from giving up information about my server.
+
+`iptables -A OUTPUT -m state --state RELATED,ESTABLISHED -j ACCEPT`
+`iptables -A OUTPUT -j REJECT`
+
+Now we're ready to start & stop the VPN server in order to create the vpn_server.config so we can make changes to it in order to disable the built in DDnsClient.
 
 `/etc/init.d/vpnserver start`
+
+Let it start, then stop it by:
+
+`/etc/init.d/vpnserver stop`
+
+Now we are going to go into the vpn_server.config to disable the DDnsClient.
+
+`vi /usr/local/vpnserver/vpn_server.config`
+
+Go to the declare DDnsClient section and change bool Disabled from false to true like this below.
+
+<pre> declare DDnsClient
+        {
+                bool Disabled true</pre>
+
 
 Don't be alarmed by the errors:
 SIOCSIFADDR: No such device
