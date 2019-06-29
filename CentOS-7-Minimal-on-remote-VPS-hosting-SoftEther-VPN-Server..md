@@ -199,7 +199,7 @@ Change access permissions to the init script.
 
 `chmod 755 /etc/init.d/vpnserver`
 
-Before I start SoftEther VPN server, I block it from calling home with it's built in DDNS function to prevent it from giving up information about my server.
+Before starting SoftEther VPN server, I recommend blocking it from calling home with it's built in DDNS function.
 
 `iptables -A OUTPUT -m state --state RELATED,ESTABLISHED -j ACCEPT`
 
@@ -209,11 +209,9 @@ Now we're ready to start & stop the VPN server in order to create the vpn_server
 
 `/etc/init.d/vpnserver start`
 
-Let it start, then stop it by:
-
 `/etc/init.d/vpnserver stop`
 
-Now go into the vpn_server.config to disable the DDnsClient.
+Now go into the vpn_server.config and disable the DDnsClient.
 
 `vi /usr/local/vpnserver/vpn_server.config`
 
@@ -231,8 +229,7 @@ Delete the iptables rules we used to block outgoing traffic.
 
 Now we're ready to start the VPN server.
 
-`/etc/init.d/vpnserver`
-
+`/etc/init.d/vpnserver start`
 
 Don't be alarmed by the errors:
 SIOCSIFADDR: No such device
@@ -241,29 +238,13 @@ dnsmasq: unrecognized service
 
 We haven't created a tap interface or installed dnsmasq yet.
 
-And activate the VPN service by:
+Activate the VPN service to start at boot.
 
 `chkconfig --add vpnserver`
-
-CD out of the folder.
-
-`cd`
 
 Now install dnsmasq, our dhcp server for the tap_interface we will be using.
 
 `yum install dnsmasq -y`
-
-I like to use itables so will will remove firewalld and installing iptables-services.
-
-`systemctl disable firewalld`
-
-`systemctl stop firewalld`
-
-`yum remove firewalld -y`
-
-`yum install iptables-services -y`
-
-`systemctl enable iptables`
 
 Now change dnsmasq.conf to dnsmasq.backup.
 
@@ -457,11 +438,25 @@ In the "Category:" section in the left pane, highlight "**Session**," and enter 
 
 
 ## Firewall using iptables
-If you followed my CentOS 7 Minimal guide so far, firewalld was ripped out and the iptables-services package was installed. Configure the IP addresses and firewall for your network.
+Configure the IP addresses and firewall for your network.
 
 From the root directory
 
 `sudo su`
+
+I like to use iptables so I install iptables-services.
+
+`yum install iptables-services -y`
+
+`systemctl enable iptables`
+
+If my CentOS version has firewalld installed I remove it.
+
+`systemctl disable firewalld`
+
+`systemctl stop firewalld`
+
+`yum remove firewalld -y`
 
 Create file, `vi softether.fw`
 
