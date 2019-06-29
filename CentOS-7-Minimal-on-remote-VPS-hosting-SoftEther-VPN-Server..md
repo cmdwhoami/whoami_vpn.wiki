@@ -658,9 +658,8 @@ When an adminip.txt file does not exist, the IP addresses of administration conn
 ### How to Write adminip.txt Files
 The adminip.txt file should contain one rule per line. When end of a line starts with # or //, the line is treated as a comment and is ignored. When an adminip.txt file exists, all source IP addresses are denied administration access in default. Write the source IP addresses for which administration access is to be granted in the adminip.txt file, with one IP address to each line.
 
-`cd /usr/local/vpnserver`
+`vi /usr/local/vpnserver/adminip.txt`
 
-`vi adminip.txt`
 
 <pre> #################################
 ##   SoftEther VPN adminip.txt         
